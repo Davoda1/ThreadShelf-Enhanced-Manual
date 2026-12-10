@@ -93,8 +93,8 @@ Repository tests initialize the real stdio process and exercise its tool surface
 
 ## Source references
 
-- [MCP server, schemas and protocol handling](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/mcp/server.ts)
-- [Compiled MCP entry wrapper](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/bin/threadshelf-mcp.js)
-- [Storage paths](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/paths.ts) and [HTTP environment loading](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/server.ts)
-- [Vault tools](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/obsidian/tools.ts)
-- [Stdio integration test](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/test/e2e/mcp-stdio.test.js)
+- [MCP server, schemas and protocol handling](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/mcp/server.ts)
+- [Compiled MCP entry wrapper](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/bin/threadshelf-mcp.js)
+- [Storage paths](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/paths.ts) and [HTTP environment loading](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/server.ts)
+- [Vault tools](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/obsidian/tools.ts)
+- [Stdio integration test](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/test/e2e/mcp-stdio.test.js)

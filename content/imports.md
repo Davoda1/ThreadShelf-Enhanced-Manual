@@ -24,6 +24,8 @@ A manual path belongs to the **server's filesystem**. A path on a laptop is not 
 
 After acceptance, parsing and indexing continue on the server when the browser disconnects. Use the explicit cancellation action to stop work. [Background jobs](/background-jobs/) explains retry, replacement and cleanup.
 
+Preview a server-local folder to see which paths were previously indexed in the target collection. Small sources can also show provider IDs, conversation counts and a parse status. A deferred count or missing detail means the bounded preview could not finish that source. Review the resulting job for the actual import outcome. The preview does not change the collection.
+
 ## Supported export families
 
 | Provider or format | Supported input shape and relevant limits |
@@ -46,7 +48,7 @@ Mixed-provider folders are supported. Unrelated documents, known account metadat
 
 ## Avoid duplicate representations
 
-A ChatGPT ZIP can contain both `conversations.json` and `chat.html`. Importing both representations can create duplicate conversations. Select one conversation representation and keep its necessary companion images. The importer does not assume that different source representations refer to the same archive.
+An official ChatGPT ZIP can include both `conversations.json` (or numbered JSON parts) and `chat.html` in the same directory. When the same native conversation identity appears in both, Enhanced takes the JSON record once. Conversations found only in HTML, an HTML-only archive and unrelated records still import. The original archive keeps all of its members. Separately selected loose files or converted copies can still have different identities.
 
 Similarly, importing a native export alongside a converted copy can produce separate source identities. First test a small collection to determine which representation best preserves the content needed.
 
@@ -55,6 +57,10 @@ Similarly, importing a native export alongside a converted copy can produce sepa
 Keep companion image paths intact. Supported PNG, JPEG, GIF and WebP files explicitly referenced by a conversation can be resolved inside the selected source directory or ZIP. Browser folder uploads include supported image companions.
 
 The resolver rejects unsafe traversal, external directory symlinks, ambiguous filenames, invalid image signatures and active SVG/HTML content. Imported images have a 5 MiB per-image and 32 MiB per-source resolution budget. An absent or rejected attachment leaves a placeholder instead of allowing arbitrary server files to become web resources.
+
+For a Google AI Studio chunk with a `driveImage.id`, keep its uniquely named raster companion with the export. For example, a saved ID of `garden-map` can match `garden-map.png`. A message that contains both text and the referenced image keeps its text. Ambiguous names, missing files and unsupported media do not trigger a Google Drive download.
+
+A visible file citation or PDF label can retain saved metadata. The raster companion resolver handles images and does not index the contents of cited PDFs.
 
 Remote images are not fetched during import. They follow the reader's click-to-load or automatic-loading setting and the separate [image cache](/reader/). Upload cleanup can remove original files or media that still support legacy source fallbacks, so retain originals before deleting server uploads.
 
@@ -107,7 +113,7 @@ JSONL and encrypted Venice backups are unsupported. Renaming a JSONL file to `.j
 
 ## Source references
 
-- [Import adapters and their limits](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/enhanced-import/vendor/README.md)
-- [Compatibility and preservation contract](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/ENHANCED_COMPATIBILITY.md)
-- [Media resolution](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/enhanced-import/media.ts)
-- [Upload transport](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/ingest.ts)
+- [Import adapters and their limits](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/enhanced-import/vendor/README.md)
+- [Compatibility and preservation contract](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/ENHANCED_COMPATIBILITY.md)
+- [Media resolution](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/enhanced-import/media.ts)
+- [Upload transport](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/ingest.ts)

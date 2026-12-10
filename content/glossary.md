@@ -76,8 +76,8 @@ For setup and examples, see [Network access](/network-access/), [Archive HTTP AP
 
 ## Source references
 
-- [Architecture](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/ARCHITECTURE.md)
-- [Turn and collection validation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/validation.ts)
-- [Import job contract](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/IMPORT-JOBS.md)
-- [Enhanced search contract](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/SEARCH-1.4.0.md)
-- [Independent feature access](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/feature-access.ts)
+- [Architecture](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/ARCHITECTURE.md)
+- [Turn and collection validation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/validation.ts)
+- [Import job contract](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/IMPORT-JOBS.md)
+- [Enhanced search contract](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/SEARCH-1.4.0.md)
+- [Independent feature access](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/feature-access.ts)

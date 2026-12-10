@@ -60,9 +60,9 @@ The longest-conversation list opens the relevant thread. Use it as a navigation 
 
 ## Source references
 
-- [Collection validation and protected names](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/validation.ts)
-- [Collection HTTP operations](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/collections.ts)
-- [Collection deletion and uploaded data](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/services/collections.ts)
-- [Sidebar behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/client/src/components/Sidebar.tsx)
-- [Insights interface and chart units](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/client/src/pages/InsightsPage.tsx)
-- [Chunking implementation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/chunking.ts)
+- [Collection validation and protected names](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/validation.ts)
+- [Collection HTTP operations](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/collections.ts)
+- [Collection deletion and uploaded data](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/services/collections.ts)
+- [Sidebar behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/client/src/components/Sidebar.tsx)
+- [Insights interface and chart units](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/client/src/pages/InsightsPage.tsx)
+- [Chunking implementation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/chunking.ts)

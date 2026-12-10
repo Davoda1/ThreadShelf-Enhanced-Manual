@@ -15,13 +15,15 @@ ThreadShelf Enhanced is a separately maintained fork. It preserves established a
 
 The retained public HTTP adapters originated in Local Suite v1.0.0 and were verified byte-identical in the recorded v1.2.0 reference. Those are historical test-provenance statements, not a claim that every later desktop release has been manually tested. The fixtures identify specific adapter files and hashes. They do not launch Electron, validate desktop installers or establish equality of all application code.
 
+The application 1.5.0 qualification also uses [Local Suite v1.4.7](https://github.com/Davoda1/ThreadShelf-Local-Suite/tree/v1.4.7) as a public client reference. Use the same server URL after migration and let the client discover the Reader API. For a known multi-page search, compare the count across all pages with the exact total and open a conversation returned on a later page.
+
 The optional Analytics integration checks public Reader storage and Analytics capture modules with synthetic archives. Enhanced does not generate or migrate Analytics' separate archive format. When diagnosing an Analytics issue, distinguish server retrieval, Reader archive publication and Analytics capture.
 
 ## Conversation identity
 
 Clients commonly identify a conversation by server URL, collection, `sourceFile` and `conversationKey`. Preserve all four when migrating an installation or reconnecting an existing client. A title is display metadata and is not a unique key.
 
-For ZIP imports, the physical ZIP remains the source file, and member identity contributes to the conversation key. The same visible conversation imported from a different physical source may therefore have a different identity. Import one representation of an export to avoid unintended duplicates.
+For ZIP imports, the physical ZIP remains the source file, and member identity contributes to the conversation key. The same visible conversation imported from a different physical source may therefore have a different identity. Inside an official ChatGPT ZIP, matching native conversation identities in same-directory JSON and HTML use the JSON record. This selection preserves other identities and the unmodified ZIP.
 
 The files response remains `{ "files": [...] }`. Thread responses can include an additive resolved `collection` field. Clients should retain unknown fields when practical and tolerate additive metadata without assuming it changes the conversation's identity.
 
@@ -55,15 +57,17 @@ The pending-index exclusion safeguard can fail a search for an extreme or invali
 
 Enhanced retains normalized turns, source identity and available raw conversation content. Large JSON integer tokens that JavaScript cannot safely represent become exact decimal strings in the JSON-safe normalized representation; the untouched source retains its original type. This is semantic preservation, not a byte-identical re-export guarantee.
 
-Current known boundaries include unsupported JSONL, encrypted Venice backups and unsupported binary attachments. A ZIP containing both `conversations.json` and `chat.html` can import duplicate representations. Missing or unsupported widgets may remain source text or inert placeholders. Display preferences do not rewrite the source used for copying and exporting.
+Current known boundaries include unsupported JSONL, encrypted Venice backups and unsupported binary attachments. Separately imported ZIPs, loose files or converted copies can produce distinct records even if the visible text matches. Missing or unsupported widgets may remain source text or inert placeholders. Display preferences do not rewrite the source used for copying and exporting.
+
+The reader resolves saved charts, image galleries and product cards against their own messages. Layout, local controls and the intermediate JSON visibility filter operate at presentation time. Check underlying text with whole-turn copy or export, including when a resource is unavailable.
 
 Vendor formats can change independently of Enhanced. A small synthetic reproduction and the exact failing format are more useful than assuming a provider name guarantees every export shape.
 
 ## Source references
 
-- [Compatibility contract](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/ENHANCED_COMPATIBILITY.md)
-- [Released adapter provenance](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/test/fixtures/compatibility-clients/README.md)
-- [Optional Analytics integration](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/test/compatibility/README.md)
-- [Reader pagination implementation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/reader-search.ts)
-- [Enhanced search behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/SEARCH-1.4.0.md)
-- [Import and recovery behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/IMPORT-JOBS.md)
+- [Compatibility contract](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/ENHANCED_COMPATIBILITY.md)
+- [Released adapter provenance](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/test/fixtures/compatibility-clients/README.md)
+- [Optional Analytics integration](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/test/compatibility/README.md)
+- [Reader pagination implementation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/reader-search.ts)
+- [Enhanced search behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/SEARCH-1.4.0.md)
+- [Import and recovery behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/IMPORT-JOBS.md)

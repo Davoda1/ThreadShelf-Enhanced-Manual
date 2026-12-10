@@ -4,16 +4,16 @@ Install ThreadShelf Enhanced from its source release into a writable directory. 
 
 ## Choose a distribution
 
-Download the source ZIP or TAR.GZ from [the latest Enhanced release](https://github.com/Davoda1/ThreadShelf-Enhanced/releases/latest). Keep the release's `SHA256SUM.txt` beside the archive and verify its matching entry before extraction. The release page identifies the current filenames and supported runtime; instructions here do not depend on a particular patch number.
+Download the [1.5.0 source ZIP](https://github.com/Davoda1/ThreadShelf-Enhanced/releases/download/v1.5.0/ThreadShelf-Enhanced-1.5.0-Source.zip) or [source TAR.GZ](https://github.com/Davoda1/ThreadShelf-Enhanced/releases/download/v1.5.0/ThreadShelf-Enhanced-1.5.0-Source.tar.gz). Keep [SHA256SUM.txt](https://github.com/Davoda1/ThreadShelf-Enhanced/releases/download/v1.5.0/SHA256SUM.txt) beside the archive and verify its matching entry before extraction. See the [release record](https://github.com/Davoda1/ThreadShelf-Enhanced/releases/tag/v1.5.0) for release notes.
 
-A source checkout is also available:
+To check out the same tagged source with Git, run:
 
 ```bash
-git clone --branch master https://github.com/Davoda1/ThreadShelf-Enhanced.git
+git clone --branch v1.5.0 --single-branch https://github.com/Davoda1/ThreadShelf-Enhanced.git
 cd ThreadShelf-Enhanced
 ```
 
-The branch can contain work newer than the latest release. Use a published source archive when a release's validation record is required. Enhanced is a private npm package distributed through GitHub source releases; `npx threadshelf` installs the upstream project, not this fork.
+This checkout identifies the released source. The development branch can contain later changes. Enhanced is a private npm package distributed through GitHub source releases; `npx threadshelf` installs the upstream project, not this fork.
 
 ## Requirements
 
@@ -23,7 +23,7 @@ The branch can contain work newer than the latest release. Use a published sourc
 | Windows x64 or ARM64 | PowerShell, network access for setup, and a writable extraction directory |
 | Existing Node installation | Node 24 or newer plus an npm version compatible with the selected Node release and repository lockfile |
 
-The scripts verify the Node download against the official SHA-256 checksum list and run the staged binary before replacing an existing runtime. They do not change the global Node installation or shell profile, and administrator access is not required for the project setup. Operating-system prerequisites may need separate installation; for example, the current Linux runtime requires `libatomic.so.1`.
+The 1.5.0 setup scripts select Node.js 26.15.0 LTS and npm 12.2.3 by default. The scripts verify the Node download against the official SHA-256 checksum list and run the staged binary before replacing an existing runtime. They do not change the global Node installation or shell profile, and administrator access is not required for the project setup. Operating-system prerequisites may need separate installation; for example, the current Linux runtime requires `libatomic.so.1`.
 
 A GPU is not required for archive search. Embeddings use CPU by default. AI generation and speech have separate model, platform, memory and download requirements; review those features after the archive works.
 
@@ -105,6 +105,95 @@ One root `npm ci` installs both server and client workspaces. Do not separately 
 npm start -- 3001
 ```
 
+## Optional complete icon catalogue
+
+The ordinary source setup builds the public reader with 2,280 verified icon
+shapes. With a supported standalone export viewer or a recognized complete
+`official-icon-data.js` that you are entitled to use, you can build a separate
+reader with all 2,457 shapes.
+
+### Obtain the local build input
+
+If you already hold a complete catalogue, check the two accepted SHA-256 values
+in [the application guide](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/CONVERSATION-DISPLAY.md#optional-complete-icon-catalogue).
+The builder requires a readable regular file at most 3 MiB in size. You can
+skip extraction when its bytes match either digest.
+
+Alternatively, use the supported standalone `index.html` titled **Your Privacy
+Export**. From the 1.5.0 source installation, run the included extractor with
+Python 3.9 or newer. It reads a regular viewer file of at most 32 MiB and the
+bundled icon data. The supported inline module is 17,345,922 bytes and has
+SHA-256 `c3500746555483fbac7ae928ad21c876c47865c2b7cf1d760ed5ed27ca929a0e`.
+Other viewer revisions and ordinary `chat.html` conversations are rejected.
+
+Choose an existing, writable local destination directory outside the checkout
+and a new output filename. On Unix, the destination filesystem must support
+hard links. On Windows, the extractor publishes the result with a no-overwrite
+rename.
+
+```bash
+python3 scripts/extract-viewer-icons.py /path/to/export-viewer/index.html /path/to/local-icons/official-icon-data.js
+```
+
+```powershell
+py -3 .\scripts\extract-viewer-icons.py 'C:\export-viewer\index.html' 'C:\local-icons\official-icon-data.js'
+```
+
+The extractor reads the inline module as data without running scripts,
+contacting a network service or reading conversations. The resulting catalogue
+has SHA-256 `a554549e2b24b2a65894b454e8c21fb1055b73286b81fd6a65524ca4ce3e4dfc`.
+
+### Build and start the local reader
+
+The examples use the 1.5.0 setup runtime for x64. Adjust the runtime directory
+for ARM64 or another installed version. Run the commands from the software
+installation directory after completing setup, including the locked development
+dependencies and the server build. Replace the sample path with the absolute path
+to your accepted catalogue outside the checkout. Stop the existing server before
+starting the selected client.
+
+**Linux (Bash)**
+
+```bash
+export PATH="$PWD/.local/node-v26.15.0-linux-x64/bin:$PATH"
+export THREADSHELF_LOCAL_ICON_CATALOGUE=/path/to/local-icons/official-icon-data.js
+npm run build:local-icons --workspace client
+```
+
+After the local build succeeds, start the installation:
+
+```bash
+THREADSHELF_LOCAL_ICON_CLIENT=1 ./threadshelf-enhanced
+```
+
+**Windows (PowerShell)**
+
+```powershell
+$tsRuntime = (Resolve-Path .\.local\node-v26.15.0-win-x64).Path
+$env:Path = "$tsRuntime;$env:Path"
+$env:THREADSHELF_LOCAL_ICON_CATALOGUE = 'C:\local-icons\official-icon-data.js'
+npm.cmd run build:local-icons --workspace client
+```
+
+After the local build succeeds, start the installation:
+
+```powershell
+$env:THREADSHELF_LOCAL_ICON_CLIENT = '1'
+& "$tsRuntime\node.exe" .\dist\src\server.js
+```
+
+The separate client is built in `.local/icon-client/`. Keep its output and
+the enclosing `.local` as ordinary writable directories. Once its dependencies
+are installed, this build can run offline. Keep the catalogue outside the
+software installation and rebuild the local client after each software update.
+To make the selection persistent, put `THREADSHELF_LOCAL_ICON_CLIENT=1` in the
+server's active `.env` file (beside the setup scripts in a standard installation).
+To restore the standard client, remove the
+setting from `.env` and the server startup environment, then restart.
+If the local client is explicitly selected and its versioned build is missing,
+startup stops with a build instruction. Rebuild it or clear the setting before
+restarting. Existing conversations can be opened in either reader.
+
 ## Verify the first start
 
 1. Confirm the terminal reports a listening server.
@@ -117,7 +206,8 @@ This is a local server application: closing its terminal stops the service. For 
 
 ## Source references
 
-- [Enhanced installation guide](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/README.md)
-- [Linux setup script](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/setup-threadshelf.sh)
-- [Windows setup script](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/setup-threadshelf.ps1)
-- [Linux launcher](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/threadshelf-enhanced)
+- [Offline viewer icon extractor](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/scripts/extract-viewer-icons.py)
+- [Enhanced installation guide](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/README.md)
+- [Linux setup script](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/setup-threadshelf.sh)
+- [Windows setup script](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/setup-threadshelf.ps1)
+- [Linux launcher](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/threadshelf-enhanced)

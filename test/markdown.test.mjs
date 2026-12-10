@@ -44,6 +44,15 @@ test('standalone images are figures with a safe enlarge link and caption, outsid
   assert.ok(!/<\/?p(?:\s|>)/.test(html));
 });
 
+test('standalone and inline screenshots use their own intrinsic pixel dimensions', () => {
+  const size = { '/media/example.png': { width: 390, height: 844 } };
+  for (const markdown of ['![Narrow reader](/media/example.png)', 'Compare ![Narrow reader](/media/example.png) here.']) {
+    const { html } = renderMarkdown(markdown, '../', [], size);
+    assert.match(html, /width="390" height="844"/);
+  }
+  assert.doesNotMatch(render('![Unknown](/example.png)').html, /(?:width|height)="/);
+});
+
 test('inline images retain paragraph text without block figures or automatic nested links', () => {
   const { html } = render('Before ![Reader](/media/01-reader-dark.png) after.', '../');
   assert.match(html, /^<p>Before <img /);

@@ -16,6 +16,8 @@ ThreadShelf Enhanced combines a local conversation archive, several retrieval in
 
 The embedding model is `Xenova/paraphrase-multilingual-MiniLM-L12-v2`, producing 384-dimensional vectors. First use may download its files. Once available, the model executes locally. Its identity includes model inputs so embedding reuse is not assumed merely because a filename or dimension matches.
 
+The server uses the q8 configuration of that model with the pinned tokenizer, truncation at 512 tokens, mean pooling and normalized output. The revision is `2c4055b12046f11709e9df2c122e59ffbdc2f900`. ThreadShelf's Transformers.js build `4.3.2+threadshelf.onnx.1.31.1` uses separate, version-locked ONNX Runtime Node, Web and Common packages, all 1.31.1. The revision, model/configuration hashes and runtime versions matter when reusing embeddings or migrating an index. See the [runtime build record](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/vendor/transformers/README.md).
+
 ## Conversations and search chunks
 
 A normalized turn carries one of the text roles `user`, `thinking` or `ai`, plus available metadata. A conversation is identified by its collection, source file and conversation key. The collection is a logical namespace; internal physical tables can have generation-specific names.
@@ -64,8 +66,8 @@ Markdown vaults remain live filesystem notes rather than imported conversation t
 
 ## Source references
 
-- [Repository architecture notes](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/ARCHITECTURE.md)
-- [Embedding implementation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/embedding.ts) and [storage](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/store.ts)
-- [Publication snapshots](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/storage-publication.ts) and [read leases](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/storage-read-leases.ts)
-- [Import jobs](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/import-jobs.ts) and [index coordination](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/indexing-coordinator.ts)
-- [Search service](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/services/search.ts) and [lexical cache](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/lexical-sidecar.ts)
+- [Repository architecture notes](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/ARCHITECTURE.md)
+- [Embedding implementation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/embedding.ts) and [storage](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/store.ts)
+- [Publication snapshots](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/storage-publication.ts) and [read leases](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/storage-read-leases.ts)
+- [Import jobs](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/import-jobs.ts) and [index coordination](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/indexing-coordinator.ts)
+- [Search service](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/services/search.ts) and [lexical cache](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/lexical-sidecar.ts)

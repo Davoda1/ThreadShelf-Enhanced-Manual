@@ -52,6 +52,8 @@ Private conversations keep message history, draft and interrupted-response recov
 
 Imported HTML is parsed as data instead of executed as an export script. The renderer supports known rich structures and retains readable fallbacks for unsupported content. Local image resolution is confined to supported image companions within the selected source/ZIP and rejects unsafe paths and unsupported content.
 
+Safe inline HTML formatting, standalone SVG images and HTML document previews use separate paths. A supported HTML document opens as source. Choose **Render** to load its restricted representation in a sandboxed frame. The frame blocks network connections and arbitrary archived scripts. Supported local controls can update that preview. Switching back to code makes the original text available for inspection.
+
 Remote images contact an external host when loading is requested by a click or the automatic-loading preference. Server-side retrieval validates public HTTP(S) destinations, redirects and image signatures/sizes; it does not forward browser cookies, credentials or referrers. Optional image-cache bytes remain separate from the archive. Loading an image still makes a request to its host and may reveal the server's network address.
 
 Retain original exports. Normalization does not promise to preserve every future provider feature or attachment in a fully renderable form, and an inert fallback is preferable to executing unknown exported content.
@@ -70,9 +72,9 @@ For a suspected vulnerability, use [private vulnerability reporting](https://git
 
 ## Source references
 
-- [Repository security and privacy policy](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/SECURITY.md)
-- [Independent feature-management permissions](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/feature-access.ts)
-- [Host and browser-origin checks](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/local-origin.ts)
-- [Generation configuration and credential handling](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/generation/config.ts)
-- [Server image-cache boundary](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/image-cache.ts)
-- [Speech storage and access behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/TTS.md)
+- [Repository security and privacy policy](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/SECURITY.md)
+- [Independent feature-management permissions](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/feature-access.ts)
+- [Host and browser-origin checks](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/local-origin.ts)
+- [Generation configuration and credential handling](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/generation/config.ts)
+- [Server image-cache boundary](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/image-cache.ts)
+- [Speech storage and access behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/TTS.md)

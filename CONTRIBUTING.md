@@ -31,7 +31,7 @@ Every guide must contain one H1 and a `## Source references` section. Cite the p
 
 ## Avoid patch-version churn
 
-Use stable task names in headings and navigation. Link routine downloads to the current release page instead of embedding a patch number in every procedure. Use the runtime selected by the application's setup scripts where possible.
+Use stable task names in headings and navigation. Link release downloads to the documented application tag. Pin implementation citations to the reviewed application commit in `SOURCE-REFERENCE.json`. Use the runtime selected by the application's setup scripts where possible.
 
 A specific historical version still belongs in an explanation when it identifies a storage-protocol break, format contract or tested compatibility reference. Removing those distinctions can make upgrade guidance misleading. Version-neutral wording also does not excuse leaving changed defaults or capabilities unreviewed.
 

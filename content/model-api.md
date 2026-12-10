@@ -101,8 +101,8 @@ Inference errors use OpenAI-style objects, or Anthropic-style objects for messag
 
 ## Source references
 
-- [Local API routes and access controls](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/local-api.ts)
-- [Model IDs and runtime leases](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/generation/local-api.ts)
-- [Network listener](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/local-api-network.ts)
-- [Image validation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/generation/vision.ts)
-- [Speech API implementation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/tts/service.ts)
+- [Local API routes and access controls](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/local-api.ts)
+- [Model IDs and runtime leases](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/generation/local-api.ts)
+- [Network listener](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/local-api-network.ts)
+- [Image validation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/generation/vision.ts)
+- [Speech API implementation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/tts/service.ts)

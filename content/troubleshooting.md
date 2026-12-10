@@ -56,7 +56,7 @@ The localhost address in a remote browser belongs to that browser's machine. Rea
 
 **A file was skipped.** Read its reason. Unsupported structures, auxiliary account metadata and empty non-conversation exports can be skipped. A `.json` extension alone does not make a file supported. JSONL and encrypted Venice backups are unsupported.
 
-**Duplicates appeared.** Check whether both `conversations.json` and `chat.html`, or native and converted copies, were imported. They can create distinct source representations. Test the intended representation separately before replacing an important collection.
+**Duplicates appeared.** Check whether loose provider files, separately imported ZIPs, or native and converted copies were selected. They can have distinct source identities. Equivalent native JSON and HTML records within the same directory of one official ChatGPT ZIP use the JSON representation. Test the intended representation separately before replacing an important collection.
 
 **A replacement did not happen.** Inspect recognized malformed exports, integrity failures, cancellation and no-valid-conversation diagnostics. The previous collection is deliberately retained when preparation fails. A skipped auxiliary file alone does not stop an otherwise valid replacement.
 
@@ -89,12 +89,14 @@ For a search error about too many pending or invalid index entries (internally `
 
 Include the application version, operating system/architecture, import method or affected feature, exact steps, expected outcome and actual diagnostic. Use a tiny synthetic fixture preserving the relevant structure. Never attach a real conversation archive, populated `.env`, database, saved credentials or private screenshots to a public issue.
 
-Report ordinary bugs in [GitHub Issues](https://github.com/Davoda1/ThreadShelf-Enhanced/issues). For a vulnerability, follow [the repository's security policy](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/SECURITY.md) and request a private reporting channel when needed.
+Report ordinary bugs in [GitHub Issues](https://github.com/Davoda1/ThreadShelf-Enhanced/issues). For a vulnerability, follow [the repository's security policy](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/SECURITY.md) and request a private reporting channel when needed.
+
+If a saved gallery shows an unavailable image, inspect the caption and its position in that message first. Confirm the companion was present during import or that external loading was requested. Expired URLs, network resolution and the public-address restrictions can each prevent a download. Other cards and following text should remain readable. Preserve the image-loading policy when diagnosing the source.
 
 ## Source references
 
-- [Installation and network guide](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/README.md)
-- [Job and recovery behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/IMPORT-JOBS.md)
-- [Health endpoints](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/health.ts)
-- [Speech lifecycle](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/TTS.md)
-- [Security policy](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/SECURITY.md)
+- [Installation and network guide](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/README.md)
+- [Job and recovery behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/IMPORT-JOBS.md)
+- [Health endpoints](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/health.ts)
+- [Speech lifecycle](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/TTS.md)
+- [Security policy](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/SECURITY.md)

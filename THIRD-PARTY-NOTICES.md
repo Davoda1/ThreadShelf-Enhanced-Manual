@@ -6,7 +6,7 @@ This handbook documents [ThreadShelf Enhanced](https://github.com/Davoda1/Thread
 
 Enhanced modifications: Copyright (c) 2026 davoda1, licensed under the same MIT terms reproduced in `licenses/ThreadShelf-LICENSE.txt`. This supplements the original upstream copyright, as recorded in the source project's `THIRD_PARTY_NOTICES.md`.
 
-Documentation was written against the public source identified in `SOURCE-REFERENCE.json`. Screenshots and favicon are copied from that source. The original MIT license is preserved as `licenses/ThreadShelf-LICENSE.txt`. Article-level source references identify the relevant documentation and implementation.
+Documentation was written against the public source identified in `SOURCE-REFERENCE.json`. Ten gallery screenshots were captured from the released 1.5.0 web interface with its synthetic demonstration data. Three workshop screenshots were copied from that release. The source record identifies both groups and the original favicon. The original MIT license is preserved as `licenses/ThreadShelf-LICENSE.txt`. Article-level source references identify the relevant documentation and implementation.
 
 The upstream documentation informed the information architecture. Its site theme and prose were not copied wholesale, and its npm installation instructions do not apply to the Enhanced source distribution.
 

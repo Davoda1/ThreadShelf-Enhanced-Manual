@@ -95,9 +95,9 @@ Image input is available through the [model API](/model-api/), not the archive c
 
 ## Source references
 
-- [Generation setup and runtime behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/GENERATION.md)
-- [Configuration and environment precedence](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/generation/config.ts)
-- [Hardware inspection and fit estimates](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/generation/hardware.ts)
-- [Managed llama.cpp process](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/generation/llama-process.ts)
-- [Strata integration](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/generation/providers/strata.ts)
-- [Vision validation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/generation/vision.ts)
+- [Generation setup and runtime behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/GENERATION.md)
+- [Configuration and environment precedence](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/generation/config.ts)
+- [Hardware inspection and fit estimates](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/generation/hardware.ts)
+- [Managed llama.cpp process](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/generation/llama-process.ts)
+- [Strata integration](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/generation/providers/strata.ts)
+- [Vision validation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/generation/vision.ts)

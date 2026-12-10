@@ -1,6 +1,6 @@
 # Security policy
 
-This repository contains a static documentation website and its build/preview tools. It does not run the ThreadShelf Enhanced archive server, AI providers, speech engines or credential store. Security issues in those application components should follow the [ThreadShelf Enhanced security policy](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/SECURITY.md).
+This repository contains a static documentation website and its build/preview tools. It does not run the ThreadShelf Enhanced archive server, AI providers, speech engines or credential store. Security issues in those application components should follow the [ThreadShelf Enhanced security policy](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/SECURITY.md).
 
 ## Scope
 

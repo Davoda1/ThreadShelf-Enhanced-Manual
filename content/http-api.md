@@ -78,11 +78,14 @@ Snapshots remain fixed while paging. A changed query/filter combination returns 
 | `POST /api/collections` | Create a named collection with `{ "name": "example_archive" }`. |
 | `POST /api/collections/:name/clear` | Clear an allowed collection. |
 | `DELETE /api/collections/:name` | Remove an allowed collection and its managed data. |
+| `GET /api/ingest-preview` | Inspect a server-local `folderPath` and optional `collection`. Returns `collection`, candidate `files`, previously indexed paths in `duplicates`, and sampled `details`. |
 | `POST /api/import-jobs` | Accept `{ "folderPath": "/srv/exports", "collection": "example_archive", "clearFirst": false }`; returns 202 with `{ "job": ... }`. |
 | `GET /api/import-jobs` | List jobs; optional `collection`. |
 | `GET /api/import-jobs/:id` | Read one persisted job. |
 | `POST /api/import-jobs/:id/cancel` | Request explicit cancellation. |
 | `POST /api/import-jobs/:id/retry` | Retry eligible work. |
+
+Each preview detail has `sourceFile`, `providers`, `conversations` and `status`. Status can be `parsed`, `partial`, `invalid`, `unsupported`, `empty` or `deferred`. Parsed detail is optional under time, size and concurrency limits. It does not replace the file list, existing-path indicators or final import-job diagnostics.
 
 Direct collection clearing and deletion are destructive operations, unlike a staged replacement import. Clearing removes archived conversations and their search data while retaining the collection entry and uploaded originals. Deletion also removes the collection registry entry and that collection's managed upload directory. The `chunks` collection can be cleared but not deleted; `threadshelf_conversations` cannot be cleared or deleted through these routes. Preserve a backup before using either operation.
 
@@ -94,8 +97,8 @@ Validation usually returns 400 with `{ "error": "...", "field": "..." }`. Missin
 
 ## Source references
 
-- [Server mounting and body limits](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/server.ts)
-- [Search route](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/search.ts) and [validation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/validation.ts)
-- [Reader capabilities and pagination](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/reader-search.ts)
-- [Files](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/files.ts), [thread loading](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/services/thread.ts) and [collections](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/collections.ts)
-- [Import routes](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/ingest.ts)
+- [Server mounting and body limits](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/server.ts)
+- [Search route](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/search.ts) and [validation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/validation.ts)
+- [Reader capabilities and pagination](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/reader-search.ts)
+- [Files](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/files.ts), [thread loading](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/services/thread.ts) and [collections](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/collections.ts)
+- [Import routes](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/ingest.ts)
