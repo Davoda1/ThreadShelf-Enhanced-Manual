@@ -78,8 +78,8 @@ Enhanced retains ThreadShelf's MIT license and attribution to Chrystian Schutz a
 
 ## Source references
 
-- [Contribution guide](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/CONTRIBUTING.md)
-- [Development scripts](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/package.json)
-- [Security reporting and privacy policy](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/SECURITY.md)
-- [MIT license](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/LICENSE)
-- [Third-party notices](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/THIRD_PARTY_NOTICES.md) and [speech attribution](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/tts/ATTRIBUTION.md)
+- [Contribution guide](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/CONTRIBUTING.md)
+- [Development scripts](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/package.json)
+- [Security reporting and privacy policy](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/SECURITY.md)
+- [MIT license](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/LICENSE)
+- [Third-party notices](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/THIRD_PARTY_NOTICES.md) and [speech attribution](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/tts/ATTRIBUTION.md)

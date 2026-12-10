@@ -68,8 +68,8 @@ ThreadShelf does not install or launch a custom compatible service. Keep that se
 
 ## Source references
 
-- [Generation providers and privacy behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/GENERATION.md)
-- [Compatible endpoint and key validation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/generation/config.ts)
-- [Compatible server operations](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/generation/providers/compatible.ts)
-- [OpenRouter provider implementation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/generation/providers/openrouter.ts)
-- [Provider transport bounds](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/generation/transport.ts)
+- [Generation providers and privacy behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/GENERATION.md)
+- [Compatible endpoint and key validation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/generation/config.ts)
+- [Compatible server operations](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/generation/providers/compatible.ts)
+- [OpenRouter provider implementation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/generation/providers/openrouter.ts)
+- [Provider transport bounds](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/generation/transport.ts)

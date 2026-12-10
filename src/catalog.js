@@ -1,4 +1,9 @@
-export const REPOSITORY = 'https://github.com/Davoda1/ThreadShelf-Enhanced';
+import reviewedApplication from '../SOURCE-REFERENCE.json' with { type: 'json' };
+
+export const REPOSITORY = reviewedApplication.repository;
+export const APPLICATION_VERSION = reviewedApplication.application_version;
+export const REVIEWED_SOURCE = `${REPOSITORY}/tree/${reviewedApplication.commit}`;
+export const RELEASE_URL = `${REPOSITORY}/releases/tag/${reviewedApplication.tag}`;
 export const groups = [
   { title: 'Get started', icon: 'compass', pages: [
     ['', 'Introduction', 'A local home for your AI conversations.'],

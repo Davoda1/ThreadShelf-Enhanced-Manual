@@ -3,7 +3,7 @@ import { ArrowUpRight, ArrowRight, ArrowLeft, ArrowUp, Search, GitFork as Github
   Menu, X, BookOpen, Compass, Archive, Sparkles, Server, Code2, ChevronRight, Terminal,
   FileText, AudioLines, ShieldCheck, Download, ExternalLink, Command, Check, Layers,
   Network, SlidersHorizontal, CircleHelp, Database, Keyboard, Globe } from 'lucide-react';
-import { groups, pages, findPage, pageUrl, assetUrl, slugFromPath, renderMarkdown, searchDocs, REPOSITORY } from './docs.js';
+import { groups, pages, findPage, pageUrl, assetUrl, slugFromPath, renderMarkdown, searchDocs, APPLICATION_VERSION, RELEASE_URL, REPOSITORY, REVIEWED_SOURCE } from './docs.js';
 
 const RootContext = createContext('./');
 const groupIcons = { compass: Compass, archive: Archive, sparkles: Sparkles, server: Server, code: Code2 };
@@ -53,7 +53,7 @@ function Header({ onSearch, onMenu }) {
       <DocLink className="brand" aria-label="ThreadShelf Enhanced documentation home"><img src={assetUrl(root, 'favicon.svg')} width="34" height="34" alt="" /><span>ThreadShelf<span className="brand-sub">Enhanced</span></span></DocLink>
     </div>
     <div className="header-middle"><span className="docs-tag">Docs</span><button className="search-trigger" onClick={onSearch}><Search size={16} /><span>Search the documentation</span><kbd>Ctrl K</kbd></button></div>
-    <div className="header-actions"><a className="header-repo" href={REPOSITORY} target="_blank" rel="noopener noreferrer"><Github size={18} /><span>GitHub</span><ArrowUpRight size={13} /></a><span className="header-separator" /><ThemeButton /><button className="icon-button mobile-search" onClick={onSearch} aria-label="Search documentation"><Search size={20} /></button></div>
+    <div className="header-actions"><a className="header-repo" href={REVIEWED_SOURCE} target="_blank" rel="noopener noreferrer"><Github size={18} /><span>GitHub</span><ArrowUpRight size={13} /></a><span className="header-separator" /><ThemeButton /><button className="icon-button mobile-search" onClick={onSearch} aria-label="Search documentation"><Search size={20} /></button></div>
   </header>;
 }
 
@@ -108,9 +108,10 @@ const walkthroughs = [
 
 function Home() {
   const root = useContext(RootContext), [view, setView] = useState('reader');
+  const introduction = useMemo(() => renderMarkdown(findPage('').raw, root), [root]);
   const screenshots = { reader: ['01-reader-dark.png', '02-reader-light.png'], search: ['06-search-light.png', '06-search-light.png'], speech: ['09-speech-dark.png', '10-speech-light.png'] };
   return <main id="main-content" className="home-main" tabIndex={-1}>
-    <section className="hero"><div className="hero-copy"><span className="eyebrow"><span className="status-dot" /> THE THREADSHELF ENHANCED HANDBOOK</span><h1 tabIndex={-1}>Your conversations.<br /><span>Ready to rediscover.</span></h1><p className="hero-description">Turn scattered AI exports into a searchable, readable archive. Learn how to import, explore, continue, and listen — on your own server.</p><div className="hero-actions"><DocLink slug="quick-start" className="button primary">Start here <ArrowRight size={17} /></DocLink><DocLink slug="installation" className="button secondary"><Terminal size={16} /> Install ThreadShelf</DocLink></div><div className="hero-facts"><span><Database size={14} /> Local archive & search</span><span><Code2 size={14} /> Open source</span><span><Globe size={14} /> Optional remote providers</span></div></div>
+    <section className="hero"><div className="hero-copy"><span className="eyebrow"><span className="status-dot" /> THREADSHELF ENHANCED {APPLICATION_VERSION} HANDBOOK</span><h1 tabIndex={-1}>Your conversations.<br /><span>Ready to rediscover.</span></h1><p className="hero-description">Turn scattered AI exports into a searchable, readable archive. Learn how to import, explore, continue, and listen — on your own server.</p><div className="hero-actions"><DocLink slug="quick-start" className="button primary">Start here <ArrowRight size={17} /></DocLink><DocLink slug="installation" className="button secondary"><Terminal size={16} /> Install ThreadShelf</DocLink></div><div className="hero-facts"><span><Database size={14} /> Local archive & search</span><span><Code2 size={14} /> Open source</span><span><Globe size={14} /> Optional remote providers</span></div></div>
       <div className="hero-orbit" aria-hidden="true"><div className="orbit-ring r1" /><div className="orbit-ring r2" /><div className="orbit-ring r3" /><div className="orbit-core"><img src={assetUrl(root, 'favicon.svg')} alt="" /></div><span className="orbit-node n1"><FileText size={21} /></span><span className="orbit-node n2"><Search size={21} /></span><span className="orbit-node n3"><AudioLines size={21} /></span><span className="orbit-node n4"><Code2 size={21} /></span></div>
     </section>
     <section className="product-preview" aria-label="ThreadShelf Enhanced interface"><div className="preview-toolbar"><span className="preview-label"><span className="status-dot" /> A LOOK INSIDE</span><div role="group" aria-label="Interface preview" className="preview-tabs">{['reader', 'search', 'speech'].map(id => <button key={id} className={view === id ? 'selected' : ''} aria-pressed={view === id} onClick={() => setView(id)}>{id[0].toUpperCase() + id.slice(1)}</button>)}</div></div><a className="theme-image dark-image" href={assetUrl(root, `media/${screenshots[view][0]}`)} target="_blank" rel="noopener noreferrer" aria-label="Open full-size application screenshot"><img src={assetUrl(root, `media/${screenshots[view][0]}`)} alt={`ThreadShelf Enhanced ${view} interface with synthetic demonstration content`} width="1600" height="1000" /></a><a className="theme-image light-image" href={assetUrl(root, `media/${screenshots[view][1]}`)} target="_blank" rel="noopener noreferrer" aria-label="Open full-size application screenshot"><img src={assetUrl(root, `media/${screenshots[view][1]}`)} alt={`ThreadShelf Enhanced ${view} interface with synthetic demonstration content`} width="1600" height="1000" /></a><div className="preview-caption"><span>Real application screenshots. Synthetic example conversations.</span><DocLink slug="reader">Explore the reader <ArrowUpRight size={14} /></DocLink></div></section>
@@ -118,6 +119,7 @@ function Home() {
     <SearchGuide />
     <section className="doc-directory"><div className="section-heading"><div><span className="section-eyebrow">THE COMPLETE HANDBOOK</span><h2>Follow the thread.</h2></div><BookOpen size={27} /></div><div className="directory-grid">{groups.slice(1).map(group => { const Icon = groupIcons[group.icon]; return <div key={group.title}><h3><Icon size={18} />{group.title}</h3>{group.pages.map(([slug, title]) => <DocLink slug={slug} key={slug}>{title}<ChevronRight size={14} /></DocLink>)}</div>; })}</div></section>
     <div className="home-note"><ShieldCheck size={23} /><div><h3>Know where your data goes.</h3><p>Archive storage and search run locally. Model downloads and optional external AI, speech, or image requests have their own network boundaries.</p><DocLink slug="privacy-security" className="text-link">Read the privacy guide <ArrowRight size={15} /></DocLink></div></div>
+    <section className="prose" aria-label="About this release" dangerouslySetInnerHTML={{ __html: introduction.html }} />
     <Footer />
   </main>;
 }
@@ -133,7 +135,7 @@ function Toc({ headings, slug }) {
 }
 
 function Footer() {
-  return <footer className="site-footer"><span>ThreadShelf Enhanced <span className="footer-dot">·</span> Documentation</span><div><a href={REPOSITORY} target="_blank" rel="noopener noreferrer">Source <ArrowUpRight size={12} /></a><DocLink slug="contributing">MIT license</DocLink><DocLink slug="privacy-security">Privacy</DocLink></div></footer>;
+  return <footer className="site-footer"><span>ThreadShelf Enhanced <span className="footer-dot">·</span> Documentation</span><div><a href={REVIEWED_SOURCE} target="_blank" rel="noopener noreferrer">Source <ArrowUpRight size={12} /></a><DocLink slug="contributing">MIT license</DocLink><DocLink slug="privacy-security">Privacy</DocLink></div></footer>;
 }
 
 function Article({ page }) {
@@ -143,7 +145,7 @@ function Article({ page }) {
   return <div className="article-layout"><main id="main-content" className="article-main" tabIndex={-1}><div className="breadcrumb"><DocLink>Docs</DocLink><ChevronRight size={13} /><span>{page.group}</span></div><header className="article-header"><span className="section-eyebrow">{page.group.toUpperCase()}</span><h1 tabIndex={-1}>{page.title}</h1><p className="article-description">{page.description}</p><div className="article-meta"><BookOpen size={14} /><span>{page.minutes} min read</span><span>•</span><span>Public handbook</span><button className="print-button" onClick={() => window.print()}>Print guide <ExternalLink size={12} /></button></div></header>
       {page.slug === 'search' && <SearchGuide compact />}
       <div className="prose" dangerouslySetInnerHTML={{ __html: rendered.html }} />
-      <div className="article-source-note"><Code2 size={17} /><p>Behavior is documented from the Enhanced source. For changes after this handbook was built, check the <a href={`${REPOSITORY}/blob/master/CHANGELOG.md`} target="_blank" rel="noopener noreferrer">project changelog</a>.</p></div>
+      <div className="article-source-note"><Code2 size={17} /><p>This guide covers <a href={RELEASE_URL} target="_blank" rel="noopener noreferrer">ThreadShelf Enhanced {APPLICATION_VERSION}</a>. The source references link to the reviewed release commit.</p></div>
       <nav className="page-pagination" aria-label="Next and previous guides">{previous ? <DocLink slug={previous.slug}><ArrowLeft size={18} /><span><small>Previous</small>{previous.title}</span></DocLink> : <span />}{next && <DocLink slug={next.slug} className="next"><span><small>Next</small>{next.title}</span><ArrowRight size={18} /></DocLink>}</nav><Footer />
     </main><Toc headings={rendered.headings} slug={page.slug} /></div>;
 }

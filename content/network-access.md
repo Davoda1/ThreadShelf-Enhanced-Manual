@@ -93,8 +93,8 @@ Avoid enabling broad access just to hide a configuration error. Match the requir
 
 ## Source references
 
-- [Network security policy](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/SECURITY.md)
-- [Feature permission checks](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/feature-access.ts)
-- [Host and browser-origin checks](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/local-origin.ts)
-- [Speech network access](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/TTS.md)
-- [Model API access](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/LOCAL_API.md)
+- [Network security policy](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/SECURITY.md)
+- [Feature permission checks](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/feature-access.ts)
+- [Host and browser-origin checks](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/local-origin.ts)
+- [Speech network access](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/TTS.md)
+- [Model API access](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/LOCAL_API.md)

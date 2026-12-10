@@ -112,9 +112,11 @@ Upgrade every process sharing a writable store together. Generation/publication 
 
 Existing data does not require a mandatory reimport just because the application is upgraded, though pending index recovery may run at startup. Once a new server has written the store, rollback means restoring the complete stopped backup with its matching software and configuration.
 
+For a 1.5.0 upgrade, search a retained collection for a known literal phrase and a representative semantic query. Include a query in another language if the archive is multilingual. Open the expected conversation and page through it in any connected reader. An available 384-dimensional index alone does not establish that the current model, tokenizer, runtime and preprocessing agree with its embedding identity. Allow any reported index recovery or recomputation to finish before accepting the target.
+
 ## Source references
 
-- [Migration guide](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/MIGRATION.md)
-- [Verified migration implementation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/scripts/migrate-installation.mjs)
-- [Storage compatibility](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/ENHANCED_COMPATIBILITY.md)
-- [Data layout](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/paths.ts)
+- [Migration guide](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/MIGRATION.md)
+- [Verified migration implementation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/scripts/migrate-installation.mjs)
+- [Storage compatibility](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/ENHANCED_COMPATIBILITY.md)
+- [Data layout](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/paths.ts)

@@ -66,6 +66,10 @@ THREADSHELF_LEXICAL_CACHE=0
 
 The cache build budget is 256 MiB of serialized source rows. This is not a guaranteed final disk size: SQLite indexes add overhead. Search still scans eligible vectors for exact cosine retrieval, so a large archive requires more CPU time and native memory even though JavaScript keeps a bounded number of best candidates.
 
+## Check a retained index after an upgrade
+
+Use a query with an expected result on an existing collection and open the matched thread. Repeat in another archive language where possible. Exact search checks the literal text. Semantic search also depends on the local model, its tokenizer and the runtime that computes query vectors. A 384-dimensional result alone cannot confirm equivalence with a previous model installation. Keep the stopped backup while verifying retrieval and allow pending index recovery to finish.
+
 ## When expected content is missing
 
 Start with Exact and a short phrase known to occur in the source. Remove model, date, origin and role restrictions, then verify the collection and import-job result. Check whether the conversation is present in the archive but still awaiting index recovery. Repeatedly changing the search wording cannot repair an import that was skipped or an index that has not finished.
@@ -74,8 +78,8 @@ For concept queries, compare Semantic and Hybrid and inspect full-thread context
 
 ## Source references
 
-- [Enhanced search behavior and cache contract](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/SEARCH-1.4.0.md)
-- [HTTP search validation and response shape](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/search.ts)
-- [Independent retrieval branches](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/services/search.ts)
-- [Ranking and diversity](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/search-ranking.ts)
-- [Search CLI options](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/search-cli.ts)
+- [Enhanced search behavior and cache contract](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/SEARCH-1.4.0.md)
+- [HTTP search validation and response shape](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/search.ts)
+- [Independent retrieval branches](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/services/search.ts)
+- [Ranking and diversity](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/search-ranking.ts)
+- [Search CLI options](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/search-cli.ts)

@@ -67,8 +67,8 @@ Image input is currently a [local model API](/model-api/) feature with a capable
 
 ## Source references
 
-- [Generation and private-chat contract](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/GENERATION.md)
-- [Request context, continuation and generation routes](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/routes/generation.ts)
-- [Saved chat persistence](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/generation/threads.ts)
-- [Provider registry](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/generation/registry.ts)
-- [Browser private-chat state](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/client/src/private-chat-memory.ts)
+- [Generation and private-chat contract](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/GENERATION.md)
+- [Request context, continuation and generation routes](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/routes/generation.ts)
+- [Saved chat persistence](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/generation/threads.ts)
+- [Provider registry](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/generation/registry.ts)
+- [Browser private-chat state](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/client/src/private-chat-memory.ts)

@@ -2,17 +2,47 @@
   "project": "ThreadShelf Enhanced documentation",
   "repository": "https://github.com/Davoda1/ThreadShelf-Enhanced",
   "branch": "master",
-  "commit": "131659e6400a98a2ba52206f48d7c0eb0ac83a83",
-  "review_date": "2026-11-03",
-  "scope": "Current Enhanced implementation and repository documentation. Inherited documentation conflicts were resolved against code.",
+  "application_version": "1.5.0",
+  "tag": "v1.5.0",
+  "commit": "fdd3f9b1a6ee902e7d218981a2ef405ea5f21875",
+  "review_date": "2026-12-10",
+  "scope": "Released application source and documentation for ThreadShelf Enhanced 1.5.0. Guide source links point to the reviewed commit.",
   "upstream_design_reference": "https://chrystianschutz.github.io/ThreadShelf/",
+  "release_screenshots": {
+    "application_version": "1.5.0",
+    "source_directory": "docs/extras/",
+    "files": [
+      "workshop-inspection-chart-light.png",
+      "saved-gallery-retry.png",
+      "saved-gallery-retry-narrow.png"
+    ],
+    "provenance": "Captured from the running Enhanced web reader using a synthetic imported workshop collection. The inspection response shows a chart, columns and a table. The other captures show the same gallery at desktop and narrow widths after a controlled image request was blocked.",
+    "license": "MIT; see licenses/ThreadShelf-LICENSE.txt",
+    "source_commit": "fdd3f9b1a6ee902e7d218981a2ef405ea5f21875"
+  },
   "screenshots": {
     "source_directory": "docs/extras/",
-    "files": ["01-reader-dark.png", "02-reader-light.png", "03-code-dark.png", "04-diagram-light.png", "05-chart-math-dark.png", "06-search-light.png", "07-archive-dark.png", "08-insights-light.png", "09-speech-dark.png", "10-speech-light.png"],
+    "files": [
+      "01-reader-dark.png",
+      "02-reader-light.png",
+      "03-code-dark.png",
+      "04-diagram-light.png",
+      "05-chart-math-dark.png",
+      "06-search-light.png",
+      "07-archive-dark.png",
+      "08-insights-light.png",
+      "09-speech-dark.png",
+      "10-speech-light.png"
+    ],
     "provenance": "Public repository documents these captures as a temporary archive containing synthetic conversations and model labels. Image bytes are preserved unchanged.",
-    "license": "MIT; upstream notice retained in licenses/ThreadShelf-LICENSE.txt"
+    "license": "MIT; upstream notice retained in licenses/ThreadShelf-LICENSE.txt",
+    "source_commit": "131659e6400a98a2ba52206f48d7c0eb0ac83a83",
+    "application_version": "1.4.0"
   },
-  "favicon": "client/public/favicon.svg from the same source commit",
+  "favicon": {
+    "source_path": "client/public/favicon.svg",
+    "source_commit": "131659e6400a98a2ba52206f48d7c0eb0ac83a83"
+  },
   "sample": "Original synthetic normalized JSON in public/examples/demo-conversation.json",
   "runtime_assets": "All scripts, styles, icons, search data, and screenshots are bundled locally. No runtime CDN or external font."
 }

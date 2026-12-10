@@ -8,7 +8,7 @@ Read conversation messages aloud with optional local CPU voices or a selected sp
 
 1. Open **Settings → Text-to-Speech**.
 2. Enable speech and save the setting to expose message reading controls.
-3. Choose a local engine or an API provider.
+3. Open **Providers & voices** and choose a local engine or an API provider. The **Local voices** controls and installation progress are available in this subtab.
 4. For a local engine, select **Download local voices** and review the exact platform, files, hashes, sizes, licenses and required free space.
 5. Install the selected voices and wait for their verified Ready state.
 6. Select a voice and use **Audio test**. Save the desired preferences, then use a message's speaker button to read it.
@@ -26,7 +26,7 @@ The test uses the current unsaved provider/voice selection. It neither saves pre
 | OpenRouter speech | External service | An available speech model/voice and suitable credentials |
 | OpenAI Realtime | External service | Supported Realtime model/voice and suitable credentials |
 
-The supplied local engine payloads are pinned for Linux x64 and Windows x64. Other server platforms can use a compatible speech API. These local voice packs are English packs; selecting a different interface language does not add synthesis in that language. Engine/model file size also does not describe peak RAM consumption.
+The supplied local engine payloads are pinned for Linux x64 and Windows x64. The optional Python ONNX wheel has a separate platform-specific version and hash from the Node/Web packages used by archive search. See the [speech asset manifest](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/tts/cpu/assets-manifest.json). Other server platforms can use a compatible speech API. These local voice packs are English packs; selecting a different interface language does not add synthesis in that language. Engine/model file size also does not describe peak RAM consumption.
 
 Local engines run offline after their runtime and assets have been installed. A self-hosted provider is local only if its endpoint is on the same machine; a LAN endpoint sends text to another computer. External services receive the text submitted for speech. The application does not silently fall back to a paid provider when a local engine fails.
 
@@ -87,8 +87,8 @@ Enabled, installed CPU engines appear as `tts-pocket` and `tts-kokoro` in `/v1/m
 
 ## Source references
 
-- [Speech installation, access and recording behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/TTS.md)
-- [Actual speech defaults and provider validation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/tts/settings.cjs)
-- [Provider adapters](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/tts/providers.cjs)
-- [Server speech service and API](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/tts/service.ts)
-- [Transactional voice installer](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/tts/assets.ts)
+- [Speech installation, access and recording behavior](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/TTS.md)
+- [Actual speech defaults and provider validation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/tts/settings.cjs)
+- [Provider adapters](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/tts/providers.cjs)
+- [Server speech service and API](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/tts/service.ts)
+- [Transactional voice installer](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/tts/assets.ts)

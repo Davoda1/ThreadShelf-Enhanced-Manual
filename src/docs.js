@@ -1,7 +1,7 @@
 import { groups } from './catalog.js';
 import { createPages, findPage as find, renderMarkdown as render, searchDocs as search } from './docs-core.js';
 
-export { groups, REPOSITORY } from './catalog.js';
+export { groups, APPLICATION_VERSION, RELEASE_URL, REPOSITORY, REVIEWED_SOURCE } from './catalog.js';
 export { pageUrl, assetUrl, slugFromPath } from './navigation.js';
 export { escapeHTML } from './docs-core.js';
 

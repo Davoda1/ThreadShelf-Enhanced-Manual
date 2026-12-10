@@ -104,7 +104,7 @@ Migration uses `scripts/migrate-installation.mjs` with explicit `--source` and `
 
 ## Source references
 
-- [npm scripts](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/package.json)
-- [Parse CLI](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/cli.ts), [ingest CLI](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/ingest-cli.ts) and [search CLI](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/search-cli.ts)
-- [Linux launcher](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/threadshelf-enhanced) and [manual importer](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/manual-importer.sh)
-- [Migration implementation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/scripts/migrate-installation.mjs)
+- [npm scripts](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/package.json)
+- [Parse CLI](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/cli.ts), [ingest CLI](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/ingest-cli.ts) and [search CLI](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/search-cli.ts)
+- [Linux launcher](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/threadshelf-enhanced) and [manual importer](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/manual-importer.sh)
+- [Migration implementation](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/scripts/migrate-installation.mjs)

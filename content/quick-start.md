@@ -4,7 +4,7 @@ Build a small working archive before importing a large export or enabling option
 
 ## 1. Install and start
 
-Get the source ZIP or TAR.GZ from the [latest Enhanced release](https://github.com/Davoda1/ThreadShelf-Enhanced/releases/latest), verify its checksum, and extract it into a writable directory. Enhanced's setup scripts install the selected Node/npm runtime inside that directory.
+Get the source ZIP or TAR.GZ from the [Enhanced 1.5.0 release](https://github.com/Davoda1/ThreadShelf-Enhanced/releases/tag/v1.5.0), verify its checksum, and extract it into a writable directory. Enhanced's setup scripts install the selected Node/npm runtime inside that directory.
 
 On Linux, run:
 
@@ -29,7 +29,7 @@ Use a supported export with one or a few conversations, or [download the synthet
 
 If the browser displays JSON instead of downloading it, save that document as `demo-conversation.json`. Keep original provider exports separately. A ThreadShelf archive is useful for search and reading, but original exports can contain unsupported attachments or metadata that are not represented in every view.
 
-For a provider export, choose one conversation representation. A ZIP containing both a provider's `conversations.json` and `chat.html` can create duplicate conversations. See [Import conversations](/imports/) before uploading a complete backup.
+For an official ChatGPT export, keep its ZIP and companion images together. Enhanced prefers JSON when the same native conversation also appears in the ZIP's same-directory `chat.html`. Importing separate native and converted copies can still create distinct records. See [Import conversations](/imports/).
 
 ## 3. Import a collection
 
@@ -77,7 +77,7 @@ Optional AI and speech providers are not prerequisites for archive search. Confi
 
 ## Source references
 
-- [Installation and initial configuration](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/README.md)
-- [Normalized conversation importer](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/enhanced-import/vendor/importers.mjs)
-- [Durable import jobs](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/IMPORT-JOBS.md)
-- [Reader and export controls](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/client/src/components/ThreadReader.tsx)
+- [Installation and initial configuration](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/README.md)
+- [Normalized conversation importer](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/enhanced-import/vendor/importers.mjs)
+- [Durable import jobs](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/IMPORT-JOBS.md)
+- [Reader and export controls](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/client/src/components/ThreadReader.tsx)

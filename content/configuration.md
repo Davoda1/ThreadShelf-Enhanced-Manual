@@ -27,6 +27,15 @@ Preferences such as AI provider settings, speech controls and note-folder permis
 
 The main archive UI/API has no user account system. Host/origin checks and feature permissions do not provide authentication. The optional model API has a separate listener and key policy. See [Network access](/network-access/) before enabling remote use.
 
+## Optional local icon client
+
+`THREADSHELF_LOCAL_ICON_CATALOGUE` gives the optional client builder the
+absolute path to an accepted complete catalogue outside the checkout.
+`THREADSHELF_LOCAL_ICON_CLIENT=1` selects that built client when the server
+starts. Leave the latter unset to serve the normal public reader. Configure it
+in the process environment or the server's active `.env` file for repeated
+starts. [Build and select the local client](/installation/#optional-complete-icon-catalogue).
+
 ## Storage paths
 
 These defaults describe the normal source-release layout:
@@ -92,10 +101,10 @@ Setup and the launcher respect pre-existing `XDG_CACHE_HOME` and `HF_HOME`. Exte
 
 ## Source references
 
-- [Environment template](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/.env.example)
-- [Shared data-path resolver](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/paths.ts)
-- [Environment loading](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/load-env.ts)
-- [Linux launcher environment preload](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/threadshelf-enhanced)
-- [Generation configuration](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/generation/config.ts)
-- [Memory governor](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/memory-governor.ts)
-- [Chunking configuration](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/chunking.ts)
+- [Environment template](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/.env.example)
+- [Shared data-path resolver](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/paths.ts)
+- [Environment loading](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/load-env.ts)
+- [Linux launcher environment preload](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/threadshelf-enhanced)
+- [Generation configuration](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/generation/config.ts)
+- [Memory governor](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/memory-governor.ts)
+- [Chunking configuration](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/chunking.ts)

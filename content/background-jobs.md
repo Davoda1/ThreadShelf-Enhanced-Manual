@@ -2,6 +2,8 @@
 
 An import becomes a persistent server job after its inputs have been transferred and accepted. The browser observes that job; it does not own the parsing and indexing process. This allows a large import to continue through a closed tab or a temporary connection loss.
 
+A server-folder preview can sample providers and conversation counts before acceptance. Its three-second cooperative budget covers up to 12 sources. Large files, larger ZIPs and native Venice backups can be deferred. An empty detail list does not imply the folder is empty. The durable job validates the selected inputs and reports the final outcome.
+
 ## Understand the two stages
 
 **Transfer and acceptance:** keep the page open while files travel from the browser to the server. A closed tab can interrupt an unfinished transfer. Wait until the interface confirms that the server accepted the job.
@@ -84,7 +86,7 @@ Keep the server running to allow pending-index recovery, which runs at startup a
 
 ## Source references
 
-- [Persistent import and resource guide](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/IMPORT-JOBS.md)
-- [Memory governor](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/memory-governor.ts)
-- [Job lifecycle](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/import-jobs.ts)
-- [Upload cleanup](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/upload-storage.ts)
+- [Persistent import and resource guide](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/IMPORT-JOBS.md)
+- [Memory governor](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/memory-governor.ts)
+- [Job lifecycle](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/import-jobs.ts)
+- [Upload cleanup](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/upload-storage.ts)

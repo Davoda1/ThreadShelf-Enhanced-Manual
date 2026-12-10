@@ -1,12 +1,12 @@
 # ThreadShelf Enhanced Manual
 
-A static React documentation website for [ThreadShelf Enhanced](https://github.com/Davoda1/ThreadShelf-Enhanced), covering installation, conversation archives, search, AI providers, live Markdown notes, speech, server operation and integrations.
+A static React documentation website for [ThreadShelf Enhanced](https://github.com/Davoda1/ThreadShelf-Enhanced), documenting application version **1.5.0** and covering installation, conversation archives, search, AI providers, live Markdown notes, speech, server operation and integrations.
 
 **[Read the documentation website](https://davoda1.github.io/ThreadShelf-Enhanced-Manual/)**
 
 The handbook contains **26 guides**. Each guide is pre-rendered into complete HTML, then enhanced with browser-local search, responsive navigation, light/dark/system themes, code-copy controls, page outlines and print styles. An interactive search-method guide explains when to choose Exact, Semantic or Hybrid retrieval.
 
-This repository contains the documentation website. Install and operate the ThreadShelf Enhanced server from its [application repository](https://github.com/Davoda1/ThreadShelf-Enhanced).
+Download the server and checksums from the [1.5.0 release](https://github.com/Davoda1/ThreadShelf-Enhanced/releases/tag/v1.5.0). The handbook was reviewed on 10 December 2026 against [the tagged source](https://github.com/Davoda1/ThreadShelf-Enhanced/tree/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875).
 
 ## Run locally
 
@@ -91,12 +91,12 @@ Official hosting references: [Vite static deployment](https://vite.dev/guide/sta
 
 Edit prose in `content/*.md` and navigation metadata in `src/catalog.js`. Each article has one H1 and a `## Source references` footer. Write guide links as `/speech/`, local image links as `/media/filename.png`, and example downloads as `/examples/filename.json`; the renderer resolves them beneath the publishing root.
 
-Guide titles, routine setup commands and release-download links avoid patch-specific names. Update facts when behavior changes and record the reviewed application commit in `SOURCE-REFERENCE.json`. Keep historical version boundaries when they explain a real compatibility or storage change. [CONTRIBUTING.md](CONTRIBUTING.md) describes the content and review standards.
+Keep guide titles and routine setup commands version-neutral. Pin release-download links to the application release covered by the guide. Update facts when behavior changes and record the reviewed application commit in `SOURCE-REFERENCE.json`. Keep historical version boundaries when they explain a real compatibility or storage change. [CONTRIBUTING.md](CONTRIBUTING.md) describes the content and review standards.
 
 ## Privacy, provenance and license
 
 Documentation search runs in the browser. The site has no analytics, tracking script, external font or required runtime CDN. A theme preference is stored locally in the browser. External links lead to their respective services when followed.
 
-Application illustrations retain the public source repository's synthetic-data provenance. The quick-start JSON is a separate fictional example. The website does not contain user archives, server configuration or provider credentials.
+Application illustrations retain their synthetic-data provenance. The source record distinguishes the earlier gallery and favicon from the 1.5.0 reader captures. The quick-start JSON is a separate fictional example. The website does not contain user archives, server configuration or provider credentials.
 
 The original website implementation and documentation are **MIT-licensed**. Preserve the attribution and licenses for ThreadShelf-derived material and bundled dependencies. See [LICENSE](LICENSE), [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), [SOURCE-REFERENCE.json](SOURCE-REFERENCE.json) and [SECURITY.md](SECURITY.md).

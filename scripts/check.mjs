@@ -16,6 +16,7 @@ for (const page of pages) {
   const file = resolve(root, page.slug, 'index.html'), html = htmlCache.get(file);
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `One H1: ${page.slug}`);
   assert.ok(html.includes('<main'), `Pre-rendered content: ${page.slug}`);
+  assert.ok(html.includes('id="source-references"'), `Pre-rendered article sources: ${page.slug || 'home'}`);
   assert.ok(!html.includes('<!--app-html-->'), `Unfilled template: ${page.slug}`);
   assert.ok(!/<(?:script|link)\b[^>]*(?:src|href)="https?:\/\//.test(html), 'Assets must be self-contained');
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);

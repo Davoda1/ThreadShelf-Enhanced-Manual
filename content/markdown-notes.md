@@ -65,8 +65,8 @@ If a search misses a note, inspect the selected folder, skipped/incomplete count
 
 ## Source references
 
-- [Live-note workflow and recovery](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/docs/NOTES.md)
-- [Folder registry and scope](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/obsidian/config.ts)
-- [File validation, search bounds and atomic writes](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/obsidian/vault.ts)
-- [Interactive approval capabilities](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/obsidian/approvals.ts)
-- [MCP/tool permissions and bounded reads](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/master/src/obsidian/tools.ts)
+- [Live-note workflow and recovery](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/docs/NOTES.md)
+- [Folder registry and scope](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/obsidian/config.ts)
+- [File validation, search bounds and atomic writes](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/obsidian/vault.ts)
+- [Interactive approval capabilities](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/obsidian/approvals.ts)
+- [MCP/tool permissions and bounded reads](https://github.com/Davoda1/ThreadShelf-Enhanced/blob/fdd3f9b1a6ee902e7d218981a2ef405ea5f21875/src/obsidian/tools.ts)
