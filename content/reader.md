@@ -28,7 +28,7 @@ Open **Settings → Server → Conversation display** for JSON and code preferen
 | --- | --- |
 | Markdown structure | Headings, quotations, lists, links, tables, and code retain their structure |
 | Code | Syntax highlighting, Copy and optional Download preserve the code. Line wrapping and a line-number gutter are display settings |
-| Mathematics | Supported expressions are typeset by bundled rendering code |
+| Mathematics | Supported expressions are typeset by bundled rendering code. [See a chart and typeset mathematics in one response](/media/05-chart-math-dark.png). |
 | Mermaid | Supported diagram blocks render alongside conversation text |
 | Charts and rich export content | Bar, line, area, pie, doughnut and scatter charts use supported saved values, labels and series. Inspect exact values by hovering or focusing a chart item. Use the arrow keys to move between items. Unknown formats retain source or labels |
 | Citations | Supported citation markers become readable references; missing source metadata cannot be reconstructed |
@@ -62,7 +62,9 @@ Saved image and product carousels use the order and resource references from the
 
 ![The gallery shows an unavailable first image with its Retry image control, a second card, and the note below both captions](/media/saved-gallery-retry.png)
 
-At narrow widths, scroll across the gallery to reach the next card. The failed image keeps its caption and retry control. **Retry image** repeats the controlled request. [View the same message at 390 pixels wide](/media/saved-gallery-retry-narrow.png).
+At narrow widths, scroll across the gallery to reach the next card. The failed image keeps its caption and retry control. **Retry image** repeats the controlled request.
+
+![At 390 pixels wide, the unavailable image keeps its caption and Retry image control above the following inspection note](/media/saved-gallery-retry-narrow.png)
 
 For local media, retain the companion files and relative paths during import. A browser folder upload, suitable ZIP, or server-local folder can preserve supported image companions. Moving only the JSON file can break references that depend on other files.
 

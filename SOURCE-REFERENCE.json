@@ -21,7 +21,17 @@
     "source_commit": "fdd3f9b1a6ee902e7d218981a2ef405ea5f21875"
   },
   "screenshots": {
-    "source_directory": "docs/extras/",
+    "application_version": "1.5.0",
+    "source_commit": "fdd3f9b1a6ee902e7d218981a2ef405ea5f21875",
+    "capture_recipe": "scripts/capture-docs-screenshots.ts",
+    "capture_recipe_sha256": "67a0798b162730ab65315fc6996f370aea49ee53a510be62af816f7f21cd5810",
+    "fixture": "The six examples defined in the capture recipe, stored as 24 synthetic conversations across the research, engineering, learning and ideas collections. The fixture uses demo-library.json and the Example model label.",
+    "viewport_css_pixels": {
+      "width": 1600,
+      "height": 1000
+    },
+    "device_scale_factor": 2,
+    "output_directory": "public/media/",
     "files": [
       "01-reader-dark.png",
       "02-reader-light.png",
@@ -34,10 +44,23 @@
       "09-speech-dark.png",
       "10-speech-light.png"
     ],
-    "provenance": "Public repository documents these captures as a temporary archive containing synthetic conversations and model labels. Image bytes are preserved unchanged.",
+    "provenance": "These ten images were newly captured for the manual from the public 1.5.0 application in temporary isolated state. The tagged capture recipe supplied the examples and workflows. The gallery shows the reader, archive, search, Insights and speech playback settings in light and dark themes.",
     "license": "MIT; upstream notice retained in licenses/ThreadShelf-LICENSE.txt",
-    "source_commit": "131659e6400a98a2ba52206f48d7c0eb0ac83a83",
-    "application_version": "1.4.0"
+    "locale": "en-US",
+    "timezone": "UTC",
+    "reduced_motion": true,
+    "output_sha256": {
+      "01-reader-dark.png": "3b397f80592b7b46179552e2322421cf5b7fa06495c540ef372667bbaeb6d082",
+      "02-reader-light.png": "1b26739e717d3a6a9b1cab2928901d4b4ba9f202c4e45b16a76e9c533f1c483f",
+      "03-code-dark.png": "4c3abfbf3b4e270132736f28c06e7268bef11274956780937dc5202647cd31ef",
+      "04-diagram-light.png": "3f0f70ad469ebe5d633a0dafc25ee57ac631dd3a42f0479253f47e6ebab30c04",
+      "05-chart-math-dark.png": "85e30dbeff258540c39a1990eea11a7e97070991754a2894e364c0e676d2ba63",
+      "06-search-light.png": "a03095df07b6afa9961cc8a34364734c4bc1d5b672a986348e0d28f6b2d18342",
+      "07-archive-dark.png": "8be3be427a0e6bfcf9c67e78428650f762e538b481c0ea6c068c7b1f36f8f86e",
+      "08-insights-light.png": "2b862cb86ed976b8bfc7269739d083a109717dc626dfdefedda3f1090f19eff0",
+      "09-speech-dark.png": "152f6946646dc0c09393bef30d23e4b7aba799b18e70d48da8639909fd01c586",
+      "10-speech-light.png": "1cfdc679ba1d9da3ca93f76e8381589899ffd159b6c70b74b371533f0449b445"
+    }
   },
   "favicon": {
     "source_path": "client/public/favicon.svg",

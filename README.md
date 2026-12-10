@@ -78,7 +78,7 @@ Official hosting references: [Vite static deployment](https://vite.dev/guide/sta
 | `src/App.jsx`, `src/main.jsx` | React interface and browser entry point |
 | `src/prerender.jsx` | Static rendering entry point used during the build |
 | `src/styles.css`, `src/fonts.css` | Layout, themes, typography and print presentation |
-| `public/media/` | Application illustrations from the documented synthetic source archive |
+| `public/media/` | Application screenshots captured with synthetic data or copied from the tagged release |
 | `public/examples/` | Synthetic quick-start conversation JSON |
 | `scripts/` | Build, validation, public-content and static-preview utilities |
 | `test/` | Node unit and static-server integration tests |
@@ -91,12 +91,14 @@ Official hosting references: [Vite static deployment](https://vite.dev/guide/sta
 
 Edit prose in `content/*.md` and navigation metadata in `src/catalog.js`. Each article has one H1 and a `## Source references` footer. Write guide links as `/speech/`, local image links as `/media/filename.png`, and example downloads as `/examples/filename.json`; the renderer resolves them beneath the publishing root.
 
+Place PNG illustrations in `public/media/` and write a description that explains what readers should look for. The build obtains each image’s intrinsic width and height from its PNG header. Standalone screenshots have a caption and a full-size link.
+
 Keep guide titles and routine setup commands version-neutral. Pin release-download links to the application release covered by the guide. Update facts when behavior changes and record the reviewed application commit in `SOURCE-REFERENCE.json`. Keep historical version boundaries when they explain a real compatibility or storage change. [CONTRIBUTING.md](CONTRIBUTING.md) describes the content and review standards.
 
 ## Privacy, provenance and license
 
 Documentation search runs in the browser. The site has no analytics, tracking script, external font or required runtime CDN. A theme preference is stored locally in the browser. External links lead to their respective services when followed.
 
-Application illustrations retain their synthetic-data provenance. The source record distinguishes the earlier gallery and favicon from the 1.5.0 reader captures. The quick-start JSON is a separate fictional example. The website does not contain user archives, server configuration or provider credentials.
+The ten gallery images were captured for this handbook from the public 1.5.0 application using the tagged synthetic examples. The three workshop screenshots match the tagged application files. The [source record](SOURCE-REFERENCE.json) identifies the capture recipe, software commit and original favicon. The quick-start JSON is a separate fictional example. The website does not contain user archives, server configuration or provider credentials.
 
 The original website implementation and documentation are **MIT-licensed**. Preserve the attribution and licenses for ThreadShelf-derived material and bundled dependencies. See [LICENSE](LICENSE), [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), [SOURCE-REFERENCE.json](SOURCE-REFERENCE.json) and [SECURITY.md](SECURITY.md).

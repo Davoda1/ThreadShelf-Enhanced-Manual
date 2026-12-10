@@ -3,7 +3,7 @@ import { ArrowUpRight, ArrowRight, ArrowLeft, ArrowUp, Search, GitFork as Github
   Menu, X, BookOpen, Compass, Archive, Sparkles, Server, Code2, ChevronRight, Terminal,
   FileText, AudioLines, ShieldCheck, Download, ExternalLink, Command, Check, Layers,
   Network, SlidersHorizontal, CircleHelp, Database, Keyboard, Globe } from 'lucide-react';
-import { groups, pages, findPage, pageUrl, assetUrl, slugFromPath, renderMarkdown, searchDocs, APPLICATION_VERSION, RELEASE_URL, REPOSITORY, REVIEWED_SOURCE } from './docs.js';
+import { groups, pages, findPage, pageUrl, assetUrl, slugFromPath, renderMarkdown, searchDocs, screenshotSizes, APPLICATION_VERSION, RELEASE_URL, REPOSITORY, REVIEWED_SOURCE } from './docs.js';
 
 const RootContext = createContext('./');
 const groupIcons = { compass: Compass, archive: Archive, sparkles: Sparkles, server: Server, code: Code2 };
@@ -109,12 +109,24 @@ const walkthroughs = [
 function Home() {
   const root = useContext(RootContext), [view, setView] = useState('reader');
   const introduction = useMemo(() => renderMarkdown(findPage('').raw, root), [root]);
-  const screenshots = { reader: ['01-reader-dark.png', '02-reader-light.png'], search: ['06-search-light.png', '06-search-light.png'], speech: ['09-speech-dark.png', '10-speech-light.png'] };
+  const previews = {
+    reader: { dark: '01-reader-dark.png', light: '02-reader-light.png', alt: 'A reader response compares three design choices and their benefits in a table.' },
+    search: { dark: '06-search-light.png', light: '06-search-light.png', alt: 'Hybrid search shows 15 results for “archive search” with the matching words highlighted.' },
+    speech: { dark: '09-speech-dark.png', light: '10-speech-light.png', alt: 'The Text-to-Speech Playback tab shows playback toggles, speed and volume.' }
+  };
+  const preview = previews[view];
   return <main id="main-content" className="home-main" tabIndex={-1}>
     <section className="hero"><div className="hero-copy"><span className="eyebrow"><span className="status-dot" /> THREADSHELF ENHANCED {APPLICATION_VERSION} HANDBOOK</span><h1 tabIndex={-1}>Your conversations.<br /><span>Ready to rediscover.</span></h1><p className="hero-description">Turn scattered AI exports into a searchable, readable archive. Learn how to import, explore, continue, and listen — on your own server.</p><div className="hero-actions"><DocLink slug="quick-start" className="button primary">Start here <ArrowRight size={17} /></DocLink><DocLink slug="installation" className="button secondary"><Terminal size={16} /> Install ThreadShelf</DocLink></div><div className="hero-facts"><span><Database size={14} /> Local archive & search</span><span><Code2 size={14} /> Open source</span><span><Globe size={14} /> Optional remote providers</span></div></div>
       <div className="hero-orbit" aria-hidden="true"><div className="orbit-ring r1" /><div className="orbit-ring r2" /><div className="orbit-ring r3" /><div className="orbit-core"><img src={assetUrl(root, 'favicon.svg')} alt="" /></div><span className="orbit-node n1"><FileText size={21} /></span><span className="orbit-node n2"><Search size={21} /></span><span className="orbit-node n3"><AudioLines size={21} /></span><span className="orbit-node n4"><Code2 size={21} /></span></div>
     </section>
-    <section className="product-preview" aria-label="ThreadShelf Enhanced interface"><div className="preview-toolbar"><span className="preview-label"><span className="status-dot" /> A LOOK INSIDE</span><div role="group" aria-label="Interface preview" className="preview-tabs">{['reader', 'search', 'speech'].map(id => <button key={id} className={view === id ? 'selected' : ''} aria-pressed={view === id} onClick={() => setView(id)}>{id[0].toUpperCase() + id.slice(1)}</button>)}</div></div><a className="theme-image dark-image" href={assetUrl(root, `media/${screenshots[view][0]}`)} target="_blank" rel="noopener noreferrer" aria-label="Open full-size application screenshot"><img src={assetUrl(root, `media/${screenshots[view][0]}`)} alt={`ThreadShelf Enhanced ${view} interface with synthetic demonstration content`} width="1600" height="1000" /></a><a className="theme-image light-image" href={assetUrl(root, `media/${screenshots[view][1]}`)} target="_blank" rel="noopener noreferrer" aria-label="Open full-size application screenshot"><img src={assetUrl(root, `media/${screenshots[view][1]}`)} alt={`ThreadShelf Enhanced ${view} interface with synthetic demonstration content`} width="1600" height="1000" /></a><div className="preview-caption"><span>Real application screenshots. Synthetic example conversations.</span><DocLink slug="reader">Explore the reader <ArrowUpRight size={14} /></DocLink></div></section>
+    <section className="product-preview" aria-label="ThreadShelf Enhanced interface"><div className="preview-toolbar"><span className="preview-label"><span className="status-dot" /> A LOOK INSIDE</span><div role="group" aria-label="Interface preview" className="preview-tabs">{['reader', 'search', 'speech'].map(id => <button key={id} className={view === id ? 'selected' : ''} aria-pressed={view === id} onClick={() => setView(id)}>{id[0].toUpperCase() + id.slice(1)}</button>)}</div></div>{['dark', 'light'].map(theme => {
+      const file = preview[theme];
+      const url = assetUrl(root, `media/${file}`);
+      const { width, height } = screenshotSizes[`/media/${file}`];
+      return <a key={theme} className={`theme-image ${theme}-image`} href={url} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size screenshot: ${preview.alt}`}>
+        <img src={url} alt={preview.alt} width={width} height={height} />
+      </a>;
+    })}<div className="preview-caption"><span>ThreadShelf Enhanced {APPLICATION_VERSION} with a synthetic archive.</span><DocLink slug="reader">Explore the reader <ArrowUpRight size={14} /></DocLink></div></section>
     <section className="walkthrough-section"><div className="section-heading"><div><span className="section-eyebrow">FIND YOUR STARTING POINT</span><h2>A guide for what comes next.</h2></div><span className="section-count">{pages.length} practical guides</span></div><div className="walkthroughs">{walkthroughs.map(([slug, number, title, text, Icon]) => <DocLink slug={slug} key={slug} className="walkthrough"><span className="walkthrough-number">{number}</span><div className="walkthrough-copy"><Icon size={23} /><h3>{title}</h3><p>{text}</p></div><ArrowUpRight className="walkthrough-arrow" size={18} /></DocLink>)}</div></section>
     <SearchGuide />
     <section className="doc-directory"><div className="section-heading"><div><span className="section-eyebrow">THE COMPLETE HANDBOOK</span><h2>Follow the thread.</h2></div><BookOpen size={27} /></div><div className="directory-grid">{groups.slice(1).map(group => { const Icon = groupIcons[group.icon]; return <div key={group.title}><h3><Icon size={18} />{group.title}</h3>{group.pages.map(([slug, title]) => <DocLink slug={slug} key={slug}>{title}<ChevronRight size={14} /></DocLink>)}</div>; })}</div></section>

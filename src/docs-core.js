@@ -24,13 +24,17 @@ function safeUrl(value) {
   return /^(javascript|data|vbscript):/i.test(scheme) ? '#' : url;
 }
 
-export function renderMarkdown(raw, root, pages = []) {
+export function renderMarkdown(raw, root, pages = [], screenshotSizes = {}) {
   const headings = [], used = new Set();
   const imageUrl = href => {
     const safe = safeUrl(href);
     return safe.startsWith('/') && !safe.startsWith('//') ? assetUrl(root, safe) : safe;
   };
-  const imageTag = ({ href, text }, standalone = false) => `<img src="${escapeHTML(imageUrl(href))}" alt="${escapeHTML(text)}" loading="lazy"${standalone ? ' width="1600" height="1000"' : ''} />`;
+  const imageTag = ({ href, text }) => {
+    const size = Object.hasOwn(screenshotSizes, href) ? screenshotSizes[href] : undefined;
+    const dimensions = size ? ` width="${size.width}" height="${size.height}"` : '';
+    return `<img src="${escapeHTML(imageUrl(href))}" alt="${escapeHTML(text)}" loading="lazy"${dimensions} />`;
+  };
   const renderer = new Renderer();
   renderer.heading = function ({ tokens, depth }) {
     if (depth === 1) return '';
@@ -64,7 +68,7 @@ export function renderMarkdown(raw, root, pages = []) {
     const content = tokens.filter(token => token.type !== 'text' || token.text.trim());
     if (content.length === 1 && content[0].type === 'image') {
       const image = content[0];
-      return `<figure class="doc-figure"><a href="${escapeHTML(imageUrl(image.href))}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: ${escapeHTML(image.text)}">${imageTag(image, true)}</a><figcaption>${escapeHTML(image.text)} · Select to enlarge</figcaption></figure>\n`;
+      return `<figure class="doc-figure"><a href="${escapeHTML(imageUrl(image.href))}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: ${escapeHTML(image.text)}">${imageTag(image)}</a><figcaption>${escapeHTML(image.text)} · Select to enlarge</figcaption></figure>\n`;
     }
     return `<p>${this.parser.parseInline(tokens)}</p>\n`;
   };

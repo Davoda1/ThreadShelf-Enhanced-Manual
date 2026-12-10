@@ -2,7 +2,7 @@
 
 Read conversation messages aloud with optional local CPU voices or a selected speech provider. Speech starts disabled, and enabling it does not download anything. Settings, installed voices, optional recordings and encrypted speech credentials are managed separately from the conversation archive.
 
-![Text-to-Speech settings in the dark interface](/media/09-speech-dark.png)
+![The dark Text-to-Speech Playback tab shows playback controls, speed and volume](/media/09-speech-dark.png)
 
 ## Set up speech for the first time
 

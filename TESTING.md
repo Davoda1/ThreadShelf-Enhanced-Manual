@@ -31,7 +31,7 @@ A failure stops the sequence. Resolve its reported cause before treating the can
 | `test/navigation.test.mjs` | Page/asset URLs, root and nested prefixes, explicit `index.html` paths, history normalization and malformed or encoded paths |
 | `test/serve.test.mjs` | Real HTTP requests to an isolated preview server: routes, assets, redirects, GET/HEAD, missing paths, method restrictions, UTF-8 names and filesystem-boundary protections |
 | Production build | Bundled browser assets, complete pre-rendered pages and basic search assertions |
-| Built-site check | One H1 per guide, rendered content, unique IDs, local links/assets/anchors at root and nested prefixes, navigation coverage, source references and sample JSON |
+| Built-site check | One H1 per guide, rendered content, unique IDs, screenshot dimensions and descriptions, local links/assets/anchors at root and nested prefixes, navigation coverage, source references and sample JSON |
 
 The Node test runner uses a concurrency of one for the top-level test files. Static-server tests create synthetic temporary files, request an operating-system-assigned port and stop their child server during cleanup. They do not use a live archive or a fixed shared test port.
 
